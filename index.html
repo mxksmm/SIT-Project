@@ -2,117 +2,140 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Автомобили — Главная</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="page">
-        <header class="header">
-            <div class="logo-wrap">
-                <a class="logo" href="index.html">Автомобили</a>
-            </div>
-            <nav class="menu-wrap">
+
+        <div class="header">
+            <div class="menu-wrap">
                 <a class="active" href="index.html">Главная</a>
                 <a href="table.html">Таблица автомобилей</a>
-            </nav>
-        </header>
-
-        <div class="banner">
-            <div class="banner-left">
-                <img src="img/cars_design1.png" alt="Автомобили дизайн 1">
+                <a href="#models">Популярные модели</a>
+                <a href="#about">О справочнике</a>
             </div>
-            <div class="banner-right">
-                <img src="img/cars_design3.png" alt="Автомобили дизайн 3">
-                <img src="img/cars_design4.png" alt="Автомобили дизайн 4">
-            </div>
-            <img class="banner-strip" src="img/cars_design2.png" alt="Автомобили дизайн 2">
         </div>
 
-        <div class="features">
+        <div class="banner">
+            <img src="img/cars_design1.png" alt="Автомобили">
+            <img src="img/cars_design3.png" alt="Автомобили">
+            <img src="img/cars_design2.png" alt="Автомобили">
+            <img src="img/cars_design4.png" alt="Автомобили">
+            <img src="img/camry_2.jpg" alt="Toyota Camry">
+        </div>
+
+        <div class="features" id="models">
+
             <div class="feature">
-                <a href="cars/camry.html"><img src="img/camry.jpg" alt="Toyota Camry"></a>
-                <h1>Toyota Camry</h1>
+                <a href="cars/camry.html">
+                    <img src="img/camry.jpg" alt="Toyota Camry">
+                </a>
+                <h2>Toyota Camry</h2>
                 <p>Эталон надёжного семейного седана.</p>
+                <a class="btn" href="cars/camry.html">Подробнее»</a>
             </div>
+
             <div class="feature">
-                <a href="cars/x5.html"><img src="img/x5.jpg" alt="BMW X5"></a>
-                <h1>BMW X5</h1>
+                <a href="cars/x5.html">
+                    <img src="img/x5.jpg" alt="BMW X5">
+                </a>
+                <h2>BMW X5</h2>
                 <p>Премиальный кроссовер на каждый день.</p>
+                <a class="btn" href="cars/x5.html">Подробнее»</a>
             </div>
+
             <div class="feature">
-                <a href="cars/model3.html"><img src="img/model3.jpg" alt="Tesla Model 3"></a>
-                <h1>Tesla Model 3</h1>
-                <p>Самый массовый электромобиль мира.</p>
+                <a href="cars/model3.html">
+                    <img src="img/model3.jpg" alt="Tesla Model 3">
+                </a>
+                <h2>Tesla Model 3</h2>
+                <p>Современный электрический седан.</p>
+                <a class="btn" href="cars/model3.html">Подробнее»</a>
             </div>
+
             <div class="feature">
-                <a href="cars/vesta.html"><img src="img/vesta.jpg" alt="Lada Vesta"></a>
-                <h1>Lada Vesta</h1>
+                <a href="cars/vesta.html">
+                    <img src="img/vesta.jpg" alt="Lada Vesta">
+                </a>
+                <h2>Lada Vesta</h2>
                 <p>Бестселлер российского рынка.</p>
+                <a class="btn" href="cars/vesta.html">Подробнее»</a>
             </div>
+
         </div>
 
         <div class="cols">
-            <div class="col col-1">
-                <div class="card">
-                    <div class="card-text">
-                        <h1>Toyota Camry</h1>
-                        <p>Среднеразмерный седан, который выпускается с 1982 года и сменил девять поколений. Более 21 миллиона выпущенных экземпляров сделали имя Camry синонимом надёжности, комфорта и высокой остаточной стоимости на вторичном рынке.</p>
-                        <p>Современное поколение XV70 построено на платформе TNGA, оснащается двигателями от 2.0 до 3.5 литра и пакетом систем безопасности Toyota Safety Sense.</p>
-                        <div class="btn-row"><a class="btn" href="cars/camry.html">Подробнее»</a></div>
-                    </div>
-                    <div class="card-img">
-                        <img src="img/camry_2.jpg" alt="Toyota Camry">
+
+            <div class="card card-main">
+                <div class="card-text">
+                    <h2>Toyota Camry</h2>
+
+                    <p>Среднеразмерный седан, который выпускается с 1982 года и сменил девять поколений. Более 21 миллиона выпущенных экземпляров сделали имя Camry синонимом надёжности, комфорта и высокой остаточной стоимости на вторичном рынке.</p>
+
+                    <p>Современное поколение XV70 построено на платформе TNGA, оснащается двигателями от 2.0 до 3.5 литра и пакетом систем безопасности Toyota Safety Sense.</p>
+
+                    <div class="btn-row">
+                        <a class="btn" href="cars/camry.html">Подробнее»</a>
                     </div>
                 </div>
-            </div>
-            <div class="col col-2">
-                <div class="card plain">
-                    <h1>О нашем справочнике</h1>
-                    <p>Мы собираем проверенные факты об автомобилях: историю моделей, технические характеристики, комплектации и цены. Каждая карточка сайта ведёт на подробную страницу модели, а сводная таблица позволяет сравнивать машины по стране выпуска, году, мощности, цене и типу кузова.</p>
-                    <p>Раздел «Таблица автомобилей» содержит полсотни моделей с формами настройки графика, сортировки и фильтров — данные удобно использовать для анализа и построения диаграмм.</p>
-                    <p>Материалы обновляются по мере выхода новых поколений и рестайлингов, поэтому справочник остаётся актуальным.</p>
-                    <div class="btn-row"><a class="btn" href="table.html">Подробнее»</a></div>
+
+                <div class="card-img">
+                    <img src="img/camry_2.jpg" alt="Toyota Camry">
                 </div>
             </div>
-            <div class="col col-3">
+
+            <div class="card plain" id="about">
+                <h2>О нашем справочнике</h2>
+
+                <p>Мы собираем проверенные факты об автомобилях: историю моделей, технические характеристики, комплектации и цены. Каждая карточка сайта ведёт на подробную страницу модели, а сводная таблица позволяет сравнивать машины по стране выпуска, году, мощности, цене и типу кузова.</p>
+
+                <p>Раздел «Таблица автомобилей» содержит модели с формами настройки графика, сортировки и фильтров — данные удобно использовать для анализа и построения диаграмм.</p>
+
+                <p>Материалы обновляются по мере выхода новых поколений и рестайлингов, поэтому справочник остаётся актуальным.</p>
+
+                <div class="btn-row">
+                    <a class="btn" href="table.html">Подробнее»</a>
+                </div>
+            </div>
+
+            <div class="col-3">
+
                 <div class="mini">
                     <div class="mini-img">
                         <img src="img/x5.jpg" alt="BMW X5">
                     </div>
+
                     <div class="mini-text">
-                        <h1>BMW X5</h1>
+                        <h2>BMW X5</h2>
                         <p>Первый SUV баварской марки, родоначальник класса спортивных внедорожников.</p>
                         <a class="btn" href="cars/x5.html">Подробнее»</a>
                     </div>
                 </div>
+
                 <div class="mini">
                     <div class="mini-img">
                         <img src="img/model3.jpg" alt="Tesla Model 3">
                     </div>
+
                     <div class="mini-text">
-                        <h1>Tesla Model 3</h1>
+                        <h2>Tesla Model 3</h2>
                         <p>Электроседан, сделавший электромобили массовым явлением.</p>
                         <a class="btn" href="cars/model3.html">Подробнее»</a>
                     </div>
                 </div>
-                <div class="mini">
-                    <div class="mini-img">
-                        <img src="img/vesta.jpg" alt="Lada Vesta">
-                    </div>
-                    <div class="mini-text">
-                        <h1>Lada Vesta</h1>
-                        <p>Флагман АвтоВАЗа и бестселлер рынка России с 2015 года.</p>
-                        <a class="btn" href="cars/vesta.html">Подробнее»</a>
-                    </div>
-                </div>
+
             </div>
+
         </div>
 
-        <footer class="footer">
-            <span class="foot-item">2026г.</span>
+        <div class="footer">
+            <span class="foot-item">2026 г.</span>
             <span class="foot-item">Бирюков М.И.</span>
-            <span class="foot-item">группа Б9124-09.03.04(3)</span>
-        </footer>
+            <span class="foot-item">Группа Б9124-09.03.04(3)</span>
+        </div>
+
     </div>
 </body>
 </html>
