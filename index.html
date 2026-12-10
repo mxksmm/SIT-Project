@@ -1,140 +1,138 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Автомобили — Главная</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <div class="page">
+<body class="bg-gray-100 text-black">
+    <div class="max-w-7xl mx-auto p-4">
 
-        <div class="header">
-            <div class="menu-wrap">
-                <a class="active" href="index.html">Главная</a>
-                <a href="table.html">Таблица автомобилей</a>
-                <a href="#models">Популярные модели</a>
-                <a href="#about">О справочнике</a>
+        <nav class="flex flex-wrap md:flex-nowrap items-center justify-between bg-white border border-gray-300 rounded p-3">
+            <h1 class="text-xl font-medium text-blue-600 mr-4">Автомобили</h1>
+
+            <input type="checkbox" id="menu-toggle" class="hidden peer">
+
+            <label for="menu-toggle" class="md:hidden block cursor-pointer p-2 border border-gray-300 rounded">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <span class="sr-only">Открыть меню</span>
+            </label>
+
+            <div class="hidden peer-checked:block md:block w-full md:w-auto">
+                <ul class="flex flex-col gap-2 mt-3 md:flex-row md:mt-0">
+                    <li><a class="block px-4 py-2 rounded bg-blue-600 text-white" href="index.html">Главная</a></li>
+                    <li><a class="block px-4 py-2 rounded text-blue-600 hover:bg-blue-50" href="table.html">Таблица автомобилей</a></li>
+                </ul>
             </div>
+        </nav>
+
+        <div class="mt-4 rounded overflow-hidden">
+            <div class="flex flex-col sm:flex-row">
+                <div class="w-full">
+                    <img class="w-full sm:h-48 lg:h-80 object-cover" src="img/cars_design1.png" alt="Автомобили дизайн 1">
+                </div>
+                <div class="w-full">
+                    <img class="w-full sm:h-24 lg:h-40 object-cover" src="img/cars_design3.png" alt="Автомобили дизайн 3">
+                    <img class="w-full sm:h-24 lg:h-40 object-cover" src="img/cars_design4.png" alt="Автомобили дизайн 4">
+                </div>
+            </div>
+            <img class="w-full sm:h-16 lg:h-24 object-cover" src="img/cars_design2.png" alt="Автомобили дизайн 2">
         </div>
 
-        <div class="banner">
-            <img src="img/cars_design1.png" alt="Автомобили">
-            <img src="img/cars_design3.png" alt="Автомобили">
-            <img src="img/cars_design2.png" alt="Автомобили">
-            <img src="img/cars_design4.png" alt="Автомобили">
-            <img src="img/camry_2.jpg" alt="Toyota Camry">
-        </div>
-
-        <div class="features" id="models">
-
-            <div class="feature">
-                <a href="cars/camry.html">
-                    <img src="img/camry.jpg" alt="Toyota Camry">
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-6 my-8">
+            <div class="text-center">
+                <a class="block" href="cars/camry.html">
+                    <img class="w-24 h-24 rounded-full object-cover mx-auto" src="img/camry.jpg" alt="Toyota Camry">
                 </a>
-                <h2>Toyota Camry</h2>
-                <p>Эталон надёжного семейного седана.</p>
-                <a class="btn" href="cars/camry.html">Подробнее»</a>
+                <h2 class="mt-3 text-lg font-medium">Toyota Camry</h2>
+                <p class="mt-1 text-sm">Эталон надёжного семейного седана. <a class="text-blue-600" href="cars/camry.html">…</a></p>
             </div>
-
-            <div class="feature">
-                <a href="cars/x5.html">
-                    <img src="img/x5.jpg" alt="BMW X5">
+            <div class="text-center">
+                <a class="block" href="cars/x5.html">
+                    <img class="w-24 h-24 rounded-full object-cover mx-auto" src="img/x5.jpg" alt="BMW X5">
                 </a>
-                <h2>BMW X5</h2>
-                <p>Премиальный кроссовер на каждый день.</p>
-                <a class="btn" href="cars/x5.html">Подробнее»</a>
+                <h2 class="mt-3 text-lg font-medium">BMW X5</h2>
+                <p class="mt-1 text-sm">Премиальный кроссовер на каждый день. <a class="text-blue-600" href="cars/x5.html">…</a></p>
             </div>
-
-            <div class="feature">
-                <a href="cars/model3.html">
-                    <img src="img/model3.jpg" alt="Tesla Model 3">
+            <div class="text-center">
+                <a class="block" href="cars/model3.html">
+                    <img class="w-24 h-24 rounded-full object-cover mx-auto" src="img/model3.jpg" alt="Tesla Model 3">
                 </a>
-                <h2>Tesla Model 3</h2>
-                <p>Современный электрический седан.</p>
-                <a class="btn" href="cars/model3.html">Подробнее»</a>
+                <h2 class="mt-3 text-lg font-medium">Tesla Model 3</h2>
+                <p class="mt-1 text-sm">Самый массовый электромобиль мира. <a class="text-blue-600" href="cars/model3.html">…</a></p>
             </div>
-
-            <div class="feature">
-                <a href="cars/vesta.html">
-                    <img src="img/vesta.jpg" alt="Lada Vesta">
+            <div class="text-center">
+                <a class="block" href="cars/vesta.html">
+                    <img class="w-24 h-24 rounded-full object-cover mx-auto" src="img/vesta.jpg" alt="Lada Vesta">
                 </a>
-                <h2>Lada Vesta</h2>
-                <p>Бестселлер российского рынка.</p>
-                <a class="btn" href="cars/vesta.html">Подробнее»</a>
+                <h2 class="mt-3 text-lg font-medium">Lada Vesta</h2>
+                <p class="mt-1 text-sm">Бестселлер российского рынка. <a class="text-blue-600" href="cars/vesta.html">…</a></p>
+            </div>
+        </section>
+
+        <main class="flex flex-col lg:flex-row gap-6">
+            <article class="lg:w-1/3 bg-white border border-gray-300 rounded p-4 flex flex-col sm:flex-row gap-4">
+                <div class="sm:w-3/5 flex flex-col">
+                    <h2 class="text-xl font-medium text-right mb-3">Toyota Camry</h2>
+                    <p class="text-sm mb-3">Среднеразмерный седан, который выпускается с 1982 года и сменил девять поколений. Более 21 миллиона выпущенных экземпляров сделали имя Camry синонимом надёжности, комфорта и высокой остаточной стоимости на вторичном рынке.</p>
+                    <p class="text-sm mb-4">Современное поколение XV70 построено на платформе TNGA, оснащается двигателями от 2.0 до 3.5 литра и пакетом систем безопасности Toyota Safety Sense.</p>
+                    <a class="mt-auto self-end bg-blue-600 hover:bg-blue-800 text-white text-sm px-4 py-2 rounded" href="cars/camry.html">Подробнее»</a>
+                </div>
+                <div class="sm:w-2/5 flex">
+                    <img class="w-full object-cover rounded" src="img/camry.jpg" alt="Toyota Camry">
+                </div>
+            </article>
+
+            <article class="lg:w-1/3 p-4 flex flex-col">
+                <h2 class="text-2xl font-medium text-center mb-4">О нашем справочнике</h2>
+                <p class="text-sm mb-3">Мы собираем проверенные факты об автомобилях: историю моделей, технические характеристики, комплектации и цены. Каждая карточка сайта ведёт на подробную страницу модели, а сводная таблица позволяет сравнивать машины по стране выпуска, году, мощности, цене и типу кузова.</p>
+                <p class="text-sm mb-3">Раздел «Таблица автомобилей» содержит полсотни моделей с формами настройки графика, сортировки и фильтров — данные удобно использовать для анализа и построения диаграмм.</p>
+                <p class="text-sm mb-4">Материалы обновляются по мере выхода новых поколений и рестайлингов, поэтому справочник остаётся актуальным.</p>
+                <a class="mt-auto self-end bg-blue-600 hover:bg-blue-800 text-white text-sm px-4 py-2 rounded" href="table.html">Подробнее»</a>
+            </article>
+
+            <div class="lg:w-1/3 flex flex-col gap-4">
+                <article class="flex-1 bg-white border border-gray-300 rounded p-3 flex gap-3">
+                    <div class="w-1/3 flex">
+                        <img class="w-full object-cover rounded" src="img/x5.jpg" alt="BMW X5">
+                    </div>
+                    <div class="w-2/3 flex flex-col">
+                        <h2 class="font-medium mb-1">BMW X5</h2>
+                        <p class="text-xs mb-3">Первый SUV баварской марки, родоначальник класса спортивных внедорожников.</p>
+                        <a class="mt-auto self-start bg-blue-600 hover:bg-blue-800 text-white text-xs px-3 py-1.5 rounded" href="cars/x5.html">Подробнее»</a>
+                    </div>
+                </article>
+                <article class="flex-1 bg-white border border-gray-300 rounded p-3 flex gap-3">
+                    <div class="w-1/3 flex">
+                        <img class="w-full object-cover rounded" src="img/model3.jpg" alt="Tesla Model 3">
+                    </div>
+                    <div class="w-2/3 flex flex-col">
+                        <h2 class="font-medium mb-1">Tesla Model 3</h2>
+                        <p class="text-xs mb-3">Электроседан, сделавший электромобили массовым явлением.</p>
+                        <a class="mt-auto self-start bg-blue-600 hover:bg-blue-800 text-white text-xs px-3 py-1.5 rounded" href="cars/model3.html">Подробнее»</a>
+                    </div>
+                </article>
+                <article class="flex-1 bg-white border border-gray-300 rounded p-3 flex gap-3">
+                    <div class="w-1/3 flex">
+                        <img class="w-full object-cover rounded" src="img/vesta.jpg" alt="Lada Vesta">
+                    </div>
+                    <div class="w-2/3 flex flex-col">
+                        <h2 class="font-medium mb-1">Lada Vesta</h2>
+                        <p class="text-xs mb-3">Флагман АвтоВАЗа и бестселлер рынка России с 2015 года.</p>
+                        <a class="mt-auto self-start bg-blue-600 hover:bg-blue-800 text-white text-xs px-3 py-1.5 rounded" href="cars/vesta.html">Подробнее»</a>
+                    </div>
+                </article>
             </div>
 
-        </div>
+        </main>
 
-        <div class="cols">
-
-            <div class="card card-main">
-                <div class="card-text">
-                    <h2>Toyota Camry</h2>
-
-                    <p>Среднеразмерный седан, который выпускается с 1982 года и сменил девять поколений. Более 21 миллиона выпущенных экземпляров сделали имя Camry синонимом надёжности, комфорта и высокой остаточной стоимости на вторичном рынке.</p>
-
-                    <p>Современное поколение XV70 построено на платформе TNGA, оснащается двигателями от 2.0 до 3.5 литра и пакетом систем безопасности Toyota Safety Sense.</p>
-
-                    <div class="btn-row">
-                        <a class="btn" href="cars/camry.html">Подробнее»</a>
-                    </div>
-                </div>
-
-                <div class="card-img">
-                    <img src="img/camry_2.jpg" alt="Toyota Camry">
-                </div>
-            </div>
-
-            <div class="card plain" id="about">
-                <h2>О нашем справочнике</h2>
-
-                <p>Мы собираем проверенные факты об автомобилях: историю моделей, технические характеристики, комплектации и цены. Каждая карточка сайта ведёт на подробную страницу модели, а сводная таблица позволяет сравнивать машины по стране выпуска, году, мощности, цене и типу кузова.</p>
-
-                <p>Раздел «Таблица автомобилей» содержит модели с формами настройки графика, сортировки и фильтров — данные удобно использовать для анализа и построения диаграмм.</p>
-
-                <p>Материалы обновляются по мере выхода новых поколений и рестайлингов, поэтому справочник остаётся актуальным.</p>
-
-                <div class="btn-row">
-                    <a class="btn" href="table.html">Подробнее»</a>
-                </div>
-            </div>
-
-            <div class="col-3">
-
-                <div class="mini">
-                    <div class="mini-img">
-                        <img src="img/x5.jpg" alt="BMW X5">
-                    </div>
-
-                    <div class="mini-text">
-                        <h2>BMW X5</h2>
-                        <p>Первый SUV баварской марки, родоначальник класса спортивных внедорожников.</p>
-                        <a class="btn" href="cars/x5.html">Подробнее»</a>
-                    </div>
-                </div>
-
-                <div class="mini">
-                    <div class="mini-img">
-                        <img src="img/model3.jpg" alt="Tesla Model 3">
-                    </div>
-
-                    <div class="mini-text">
-                        <h2>Tesla Model 3</h2>
-                        <p>Электроседан, сделавший электромобили массовым явлением.</p>
-                        <a class="btn" href="cars/model3.html">Подробнее»</a>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="footer">
-            <span class="foot-item">2026 г.</span>
-            <span class="foot-item">Бирюков М.И.</span>
-            <span class="foot-item">Группа Б9124-09.03.04(3)</span>
-        </div>
+        <footer class="bg-white border border-gray-300 rounded mt-8 p-4 flex flex-col sm:flex-row sm:justify-between gap-2">
+            <p class="text-sm">Справочник моделей и характеристик · 2026 г.</p>
+            <p class="text-sm">Бирюков М.И. · группа Б9124-09.03.04(3)</p>
+        </footer>
 
     </div>
 </body>
