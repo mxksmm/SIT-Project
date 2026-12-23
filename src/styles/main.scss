@@ -1,0 +1,18 @@
+$color-primary: #1E9FE0;
+$color-background: #F5F8FA;
+
+body {
+    margin: 0;
+    background-color: $color-background;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: $color-primary;
+}
