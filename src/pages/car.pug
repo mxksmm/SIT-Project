@@ -1,0 +1,45 @@
+extends template
+
+block content
+  main.car-page
+    section.car-intro
+      .car-intro__image
+        img(
+          src=require("../../img/" + carPage.image)
+          alt=carPage.title
+        )
+
+      .car-intro__text
+        h1.car-intro__title= carPage.title
+
+        each paragraph in carPage.paragraphs
+          p.car-intro__paragraph= paragraph
+
+    section.car-section
+      h2.car-section__title История модели
+      p.car-section__paragraph= carPage.history
+
+    section.car-section
+      h2.car-section__title Технические характеристики
+
+      table.car-table
+        tbody
+          each item in carPage.specifications
+            tr
+              th= item.name
+              td= item.value
+
+    section.car-details
+      .car-section
+        h2.car-section__title Комплектации
+
+        ul.car-list
+          each item in carPage.equipment
+            li.car-list__item= item
+
+      .car-section
+        h2.car-section__title Основные конкуренты
+
+        ul.car-list
+          each item in carPage.competitors
+            li.car-list__item= item

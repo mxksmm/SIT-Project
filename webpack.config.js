@@ -4,22 +4,17 @@ const path = require("path");
 const fs = require("fs");
 
 const pagesDir = path.join(__dirname, "src", "pages");
-
-const pages = fs.readdirSync(pagesDir)
-    .filter(file => file.endsWith(".pug"));
+const pages = fs.readdirSync(pagesDir).filter(file =>
+    file.endsWith(".pug") && file !== "template.pug"
+);
 
 module.exports = {
     output: {
         path: path.join(__dirname, "dist"),
         filename: "index.[contenthash].js",
-        assetModuleFilename: path.join(
-            "images",
-            "[name].[contenthash][ext]"
-        ),
+        assetModuleFilename: path.join("images", "[name].[contenthash][ext]"),
     },
-
     entry: path.join(__dirname, "src", "index.js"),
-
     module: {
         rules: [
             {
@@ -27,17 +22,14 @@ module.exports = {
                 loader: "pug-loader",
             },
             {
-                test: /\.(png|jpe?g|gif|webp)$/i,
+                test: /\.(png|jpg|jpeg|gif)$/i,
                 type: "asset/resource",
             },
             {
-                test: /\.svg$/i,
+                test: /\.svg$/,
                 type: "asset/resource",
                 generator: {
-                    filename: path.join(
-                        "icons",
-                        "[name].[contenthash][ext]"
-                    ),
+                    filename: path.join("icons", "[name].[contenthash][ext]"),
                 },
             },
             {
@@ -56,16 +48,14 @@ module.exports = {
             },
         ],
     },
-
     plugins: [
         ...pages.map(
-            page =>
+            (page) =>
                 new HtmlWebpackPlugin({
                     template: path.join(pagesDir, page),
                     filename: page.replace(".pug", ".html"),
                 })
         ),
-
         new FileManagerPlugin({
             events: {
                 onStart: {
@@ -74,7 +64,6 @@ module.exports = {
             },
         }),
     ],
-
     devServer: {
         watchFiles: path.join(__dirname, "src"),
         port: 9000,

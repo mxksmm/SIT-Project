@@ -1,0 +1,186 @@
+block variables
+  -
+    let pageTitle = 'Автомобили';
+    let activeMenu = 'Главная';
+
+    const menuItems = [
+      { title: 'Главная', href: 'index.html' },
+      { title: 'Таблица автомобилей', href: 'table.html' }
+    ];
+
+    const sortFields = [
+      { value: 'none', title: 'Нет' },
+      { value: 'name', title: 'Название' },
+      { value: 'country', title: 'Страна' },
+      { value: 'year', title: 'Год' },
+      { value: 'power', title: 'Мощность' },
+      { value: 'price', title: 'Цена' },
+      { value: 'body', title: 'Тип кузова' }
+    ];
+
+    const bannerLeft = {
+      image: 'cars_design1.png',
+      alt: 'Автомобили'
+    };
+
+    const bannerRight = [
+      { image: 'cars_design3.png', alt: 'Автомобильный дизайн' },
+      { image: 'cars_design4.png', alt: 'Автомобильный дизайн' }
+    ];
+
+    const bannerStrip = {
+      image: 'cars_design2.png',
+      alt: 'Автомобильный дизайн'
+    };
+
+    const features = [
+      {
+        title: 'Toyota Camry',
+        text: 'Эталон надёжного семейного седана.',
+        image: 'camry.jpg',
+        href: 'car.html'
+      },
+      {
+        title: 'BMW X5',
+        text: 'Премиальный кроссовер на каждый день.',
+        image: 'x5.jpg',
+        href: '#'
+      },
+      {
+        title: 'Tesla Model 3',
+        text: 'Самый массовый электромобиль мира.',
+        image: 'model3.jpg',
+        href: '#'
+      },
+      {
+        title: 'Lada Vesta',
+        text: 'Бестселлер российского рынка.',
+        image: 'vesta.jpg',
+        href: '#'
+      }
+    ];
+
+    const mainCard = {
+      title: 'Toyota Camry',
+      image: 'camry_2.jpg',
+      paragraphs: [
+        'Среднеразмерный седан, который выпускается с 1982 года и сменил девять поколений. Более 21 миллиона выпущенных экземпляров сделали имя Camry синонимом надёжности, комфорта и высокой остаточной стоимости на вторичном рынке.',
+        'Современное поколение XV70 построено на платформе TNGA, оснащается двигателями от 2.0 до 3.5 литра и пакетом систем безопасности Toyota Safety Sense.'
+      ]
+    };
+
+    const aboutCard = {
+      title: 'О нашем справочнике',
+      paragraphs: [
+        'Мы собираем проверенные факты об автомобилях: историю моделей, технические характеристики, комплектации и цены. Каждая карточка сайта ведёт на подробную страницу модели, а сводная таблица позволяет сравнивать машины.',
+        'Раздел «Таблица автомобилей» содержит 50 моделей с настройками графика, сортировки и фильтров.',
+        'Материалы справочника посвящены истории автомобилей, их характеристикам и особенностям.'
+      ]
+    };
+
+    const miniCards = [
+      {
+        title: 'BMW X5',
+        image: 'x5.jpg',
+        text: 'Первый SUV баварской марки, родоначальник класса спортивных внедорожников.',
+        href: '#'
+      },
+      {
+        title: 'Tesla Model 3',
+        image: 'model3.jpg',
+        text: 'Электроседан, сделавший электромобили массовым явлением.',
+        href: '#'
+      },
+      {
+        title: 'Lada Vesta',
+        image: 'vesta.jpg',
+        text: 'Флагман АвтоВАЗа и бестселлер рынка России с 2015 года.',
+        href: '#'
+      }
+    ];
+
+    const carPage = {
+      title: 'Toyota Camry',
+      image: 'camry.jpg',
+      paragraphs: [
+        'Toyota Camry — среднеразмерный седан японского производства, который выпускается с 1982 года и за это время сменил уже девять поколений. За более чем сорок лет с конвейера сошло свыше 21 миллиона экземпляров, что делает Camry одним из самых продаваемых автомобилей в истории.',
+        'Современное поколение XV70 построено на модульной платформе TNGA и предлагает двигатели объёмом от 2.0 до 3.5 литра. Camry ценят за надёжность, комфорт, мягкую подвеску и системы безопасности Toyota Safety Sense.'
+      ],
+      history: 'Первое поколение появилось в 1982 году под именем Celica Camry. С 1986 года модель перешла на передний привод. В 2006 году Camry стала собираться в России, а поколение XV70 выпускается с 2017 года.',
+      specifications: [
+        { name: 'Двигатель', value: '2.5 л, 4-цилиндровый' },
+        { name: 'Мощность', value: '209 л.с.' },
+        { name: 'Коробка передач', value: '8-ступенчатый автомат' },
+        { name: 'Привод', value: 'Передний' },
+        { name: 'Разгон 0–100 км/ч', value: '8.3 с' },
+        { name: 'Расход топлива', value: '7.8 л/100 км' },
+        { name: 'Длина', value: '4885 мм' },
+        { name: 'Объём багажника', value: '515 л' }
+      ],
+      equipment: [
+        'LE — улучшенная отделка салона',
+        'SE — спортивная подвеска',
+        'XLE — премиум-комплектация',
+        'XSE — спортивная премиум-комплектация'
+      ],
+      competitors: [
+        'Honda Accord',
+        'Nissan Altima',
+        'Hyundai Sonata',
+        'Kia K5',
+        'Mazda 6'
+      ]
+    };
+
+    const cars = [
+      { name: 'Toyota Camry', country: 'Япония', year: 2023, power: 209, price: 3200, body: 'Седан', href: 'car.html' },
+      { name: 'BMW X5', country: 'Германия', year: 2023, power: 340, price: 7500, body: 'Кроссовер' },
+      { name: 'Lada Vesta', country: 'Россия', year: 2023, power: 106, price: 1400, body: 'Седан' },
+      { name: 'Tesla Model 3', country: 'США', year: 2023, power: 283, price: 5500, body: 'Седан' },
+      { name: 'Ford Mustang', country: 'США', year: 2022, power: 450, price: 4800, body: 'Купе' },
+      { name: 'Mercedes C-Class', country: 'Германия', year: 2023, power: 258, price: 5200, body: 'Седан' },
+      { name: 'Audi A4', country: 'Германия', year: 2023, power: 204, price: 4500, body: 'Седан' },
+      { name: 'Honda Accord', country: 'Япония', year: 2023, power: 192, price: 3100, body: 'Седан' },
+      { name: 'Hyundai Sonata', country: 'Корея', year: 2023, power: 180, price: 2600, body: 'Седан' },
+      { name: 'Kia K5', country: 'Корея', year: 2023, power: 194, price: 2700, body: 'Седан' },
+      { name: 'Mazda 6', country: 'Япония', year: 2022, power: 230, price: 2900, body: 'Седан' },
+      { name: 'Nissan Qashqai', country: 'Япония', year: 2023, power: 158, price: 2400, body: 'Кроссовер' },
+      { name: 'Volkswagen Tiguan', country: 'Германия', year: 2023, power: 180, price: 3100, body: 'Кроссовер' },
+      { name: 'Skoda Octavia', country: 'Чехия', year: 2023, power: 150, price: 2500, body: 'Хэтчбек' },
+      { name: 'Renault Duster', country: 'Франция', year: 2023, power: 114, price: 1700, body: 'Кроссовер' },
+      { name: 'Lada Niva', country: 'Россия', year: 2023, power: 83, price: 900, body: 'Внедорожник' },
+      { name: 'UAZ Patriot', country: 'Россия', year: 2023, power: 135, price: 1500, body: 'Внедорожник' },
+      { name: 'Toyota Land Cruiser', country: 'Япония', year: 2023, power: 415, price: 8500, body: 'Внедорожник' },
+      { name: 'Range Rover', country: 'Великобритания', year: 2023, power: 400, price: 12000, body: 'Внедорожник' },
+      { name: 'Jeep Wrangler', country: 'США', year: 2023, power: 270, price: 5000, body: 'Внедорожник' },
+      { name: 'Porsche 911', country: 'Германия', year: 2023, power: 385, price: 11000, body: 'Купе' },
+      { name: 'Ferrari F8', country: 'Италия', year: 2022, power: 720, price: 25000, body: 'Купе' },
+      { name: 'Lamborghini Huracan', country: 'Италия', year: 2022, power: 640, price: 23000, body: 'Купе' },
+      { name: 'McLaren 720S', country: 'Великобритания', year: 2022, power: 720, price: 22000, body: 'Купе' },
+      { name: 'Tesla Model S', country: 'США', year: 2023, power: 670, price: 9500, body: 'Седан' },
+      { name: 'BYD Han', country: 'Китай', year: 2023, power: 517, price: 4200, body: 'Седан' },
+      { name: 'Chery Tiggo 7', country: 'Китай', year: 2023, power: 147, price: 2100, body: 'Кроссовер' },
+      { name: 'Haval F7', country: 'Китай', year: 2023, power: 190, price: 2300, body: 'Кроссовер' },
+      { name: 'Geely Atlas', country: 'Китай', year: 2023, power: 177, price: 2200, body: 'Кроссовер' },
+      { name: 'Changan CS75', country: 'Китай', year: 2023, power: 181, price: 2100, body: 'Кроссовер' },
+      { name: 'Lada Granta', country: 'Россия', year: 2023, power: 90, price: 800, body: 'Седан' },
+      { name: 'Lada Largus', country: 'Россия', year: 2023, power: 90, price: 1100, body: 'Универсал' },
+      { name: 'GAZelle Next', country: 'Россия', year: 2023, power: 120, price: 1800, body: 'Фургон' },
+      { name: 'KAMAZ 5490', country: 'Россия', year: 2023, power: 460, price: 7500, body: 'Грузовик' },
+      { name: 'Volvo XC90', country: 'Швеция', year: 2023, power: 320, price: 6500, body: 'Кроссовер' },
+      { name: 'Subaru Forester', country: 'Япония', year: 2023, power: 185, price: 3000, body: 'Кроссовер' },
+      { name: 'Mitsubishi Outlander', country: 'Япония', year: 2023, power: 170, price: 2800, body: 'Кроссовер' },
+      { name: 'Chevrolet Tahoe', country: 'США', year: 2023, power: 426, price: 7800, body: 'Внедорожник' },
+      { name: 'Cadillac Escalade', country: 'США', year: 2023, power: 426, price: 10500, body: 'Внедорожник' },
+      { name: 'Lincoln Navigator', country: 'США', year: 2023, power: 440, price: 9500, body: 'Внедорожник' },
+      { name: 'Peugeot 308', country: 'Франция', year: 2023, power: 130, price: 2300, body: 'Хэтчбек' },
+      { name: 'Citroen C4', country: 'Франция', year: 2023, power: 155, price: 2400, body: 'Хэтчбек' },
+      { name: 'Fiat 500', country: 'Италия', year: 2023, power: 70, price: 1500, body: 'Хэтчбек' },
+      { name: 'Mini Cooper', country: 'Великобритания', year: 2023, power: 136, price: 2500, body: 'Хэтчбек' },
+      { name: 'Volkswagen Golf', country: 'Германия', year: 2023, power: 150, price: 2600, body: 'Хэтчбек' },
+      { name: 'Toyota Corolla', country: 'Япония', year: 2023, power: 169, price: 2500, body: 'Седан' },
+      { name: 'Nissan GT-R', country: 'Япония', year: 2022, power: 570, price: 11500, body: 'Купе' },
+      { name: 'Audi R8', country: 'Германия', year: 2022, power: 620, price: 16000, body: 'Купе' },
+      { name: 'Mercedes G-Class', country: 'Германия', year: 2023, power: 585, price: 17000, body: 'Внедорожник' },
+      { name: 'Rolls-Royce Cullinan', country: 'Великобритания', year: 2023, power: 571, price: 30000, body: 'Внедорожник' }
+    ];

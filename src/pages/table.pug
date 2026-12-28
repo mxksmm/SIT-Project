@@ -1,0 +1,160 @@
+extends template
+
+block append variables
+  -
+    pageTitle = 'Таблица автомобилей';
+    activeMenu = 'Таблица автомобилей';
+
+block content
+  -
+    const carColumns = [
+      { key: 'name', title: 'Название', link: true },
+      { key: 'country', title: 'Страна' },
+      { key: 'year', title: 'Год' },
+      { key: 'power', title: 'Мощность, л.с.' },
+      { key: 'price', title: 'Цена, тыс. руб.' },
+      { key: 'body', title: 'Тип кузова' }
+    ];
+
+  main.table-page
+    h1.table-page__title Таблица автомобилей
+
+    section.table-panel
+      h2.table-panel__title Настройка графика
+
+      .table-settings
+        fieldset.table-settings__group
+          legend.table-settings__legend Значение по оси OX
+
+          label.table-settings__option(for="ox-country")
+            input.table-settings__control(type="radio" name="axisX" id="ox-country" value="country" checked)
+            | Страна
+
+          label.table-settings__option(for="ox-year")
+            input.table-settings__control(type="radio" name="axisX" id="ox-year" value="year")
+            | Год
+
+          label.table-settings__option(for="ox-body")
+            input.table-settings__control(type="radio" name="axisX" id="ox-body" value="body")
+            | Тип кузова
+
+        fieldset.table-settings__group
+          legend.table-settings__legend Значение по оси OY
+
+          label.table-settings__option(for="oy-maxpower")
+            input.table-settings__control(type="checkbox" id="oy-maxpower")
+            | Максимальная мощность
+
+          label.table-settings__option(for="oy-minpower")
+            input.table-settings__control(type="checkbox" id="oy-minpower")
+            | Минимальная мощность
+
+          label.table-settings__option(for="oy-avgpower")
+            input.table-settings__control(type="checkbox" id="oy-avgpower")
+            | Средняя мощность
+
+          label.table-settings__option(for="oy-maxprice")
+            input.table-settings__control(type="checkbox" id="oy-maxprice")
+            | Максимальная цена
+
+          label.table-settings__option(for="oy-minprice")
+            input.table-settings__control(type="checkbox" id="oy-minprice")
+            | Минимальная цена
+
+          label.table-settings__option(for="oy-avgprice")
+            input.table-settings__control(type="checkbox" id="oy-avgprice")
+            | Средняя цена
+
+      button.button(type="button" id="btn-chart") Построить график
+
+      .table-chart
+        canvas.table-chart__canvas#cars-chart(width="1100" height="480")
+        p.table-chart__message#chart-message График пока не построен.
+
+    section.table-panel
+      h2.table-panel__title Многоуровневая сортировка
+
+      .sort-settings
+        p.sort-settings__description
+          | Уровни определяют приоритет критериев. Сначала применяется первый, затем второй и третий. Пустые уровни пропускаются.
+
+        each level in [1, 2, 3]
+          .sort-settings__row
+            label.sort-settings__label(for="sort" + level)
+              if level === 1
+                | 1-й уровень — основной
+              else if level === 2
+                | 2-й уровень — дополнительный
+              else
+                | 3-й уровень — уточняющий
+
+            select.sort-settings__select(id="sort" + level)
+              each field in sortFields
+                option(value=field.value)= field.title
+
+            label.sort-settings__option(for="desc" + level)
+              input.sort-settings__control(type="checkbox" id="desc" + level)
+              | По убыванию
+
+      button.button(type="button" id="btn-sort") Применить сортировку
+
+    section.table-panel
+      h2.table-panel__title Фильтры
+
+      .filter-settings
+        .filter-settings__group
+          label.filter-settings__title(for="f-name") Название
+          input.filter-settings__input(type="text" id="f-name" placeholder="Например, Toyota")
+
+        .filter-settings__group
+          label.filter-settings__title(for="f-country") Страна производства
+          input.filter-settings__input(type="text" id="f-country" placeholder="Например, Япония")
+
+        .filter-settings__group
+          span.filter-settings__title Год выпуска
+          .filter-settings__range
+            label.filter-settings__range-label(for="f-year-from") От
+            input.filter-settings__input(type="number" id="f-year-from" min="1" max="2028")
+            label.filter-settings__range-label(for="f-year-to") До
+            input.filter-settings__input(type="number" id="f-year-to" min="1" max="2028")
+
+        .filter-settings__group
+          span.filter-settings__title Мощность, л.с.
+          .filter-settings__range
+            label.filter-settings__range-label(for="f-power-from") От
+            input.filter-settings__input(type="number" id="f-power-from" min="1" max="10000")
+            label.filter-settings__range-label(for="f-power-to") До
+            input.filter-settings__input(type="number" id="f-power-to" min="1" max="10000")
+
+        .filter-settings__group
+          span.filter-settings__title Цена, тыс. руб.
+          .filter-settings__range
+            label.filter-settings__range-label(for="f-price-from") От
+            input.filter-settings__input(type="number" id="f-price-from" min="1" max="1000000")
+            label.filter-settings__range-label(for="f-price-to") До
+            input.filter-settings__input(type="number" id="f-price-to" min="1" max="1000000")
+
+        .filter-settings__group
+          label.filter-settings__title(for="f-body") Тип кузова
+          input.filter-settings__input(type="text" id="f-body" placeholder="Например, седан")
+
+      .filter-settings__buttons
+        button.button(type="button" id="btn-filter") Применить фильтры
+        button.button.button--secondary(type="button" id="btn-reset") Сбросить
+
+    section.table-panel
+      .cars-table
+        .cars-table__heading
+          h2.table-panel__title Список автомобилей
+          p.cars-table__count#table-count Показано: 50 из 50
+
+        .cars-table__wrapper
+          table.cars-table__table
+            thead
+              tr.cars-table__row
+                th.cars-table__cell.cars-table__cell--heading №
+                each column in carColumns
+                  th.cars-table__cell.cars-table__cell--heading= column.title
+
+            tbody.cars-table__body#cars-table-body
+              +createTable(cars, carColumns)

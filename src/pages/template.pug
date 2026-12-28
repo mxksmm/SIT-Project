@@ -1,0 +1,27 @@
+include ../components/data.pug
+include ../components/mixins.pug
+
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= pageTitle
+
+  body
+    .page
+      block header
+        header.header
+          .header__logo-wrap
+            a.header__logo(href="index.html")= pageTitle
+
+          nav.menu
+            +createMenu(menuItems, activeMenu)
+
+      block content
+
+      block footer
+        footer.footer
+          span.footer__item 2026 г.
+          span.footer__item Бирюков М.И.
+          span.footer__item группа Б9124-09.03.04(3)

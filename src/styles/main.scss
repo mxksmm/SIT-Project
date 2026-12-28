@@ -1,18 +1,431 @@
 $color-primary: #1E9FE0;
+$color-primary-hover: #0E7FB0;
 $color-background: #F5F8FA;
+$color-border: #AAAAAA;
+$color-white: #FFFFFF;
+$color-text: #333333;
+
+$card-padding: 10px;
+$card-gap: 12px;
+
+@mixin image-fit($height) {
+    display: block;
+    width: 100%;
+    height: $height;
+    object-fit: cover;
+}
+
+%card-style {
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    padding: $card-padding;
+}
 
 body {
     margin: 0;
     background-color: $color-background;
     font-family: Arial, sans-serif;
+    color: $color-text;
 }
 
-main {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
+.page {
+    $page-width: 100% - 5%;
+
+    width: $page-width;
+    max-width: 1600px;
+    margin: 0 auto;
 }
 
-h1 {
-    color: $color-primary;
+img {
+    max-width: 100%;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: $color-white;
+    border: 1px solid #DDDDDD;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+
+    &__logo-wrap {
+        width: 30%;
+    }
+
+    &__logo {
+        color: $color-primary;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+}
+
+.menu {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    width: 70%;
+
+    &__link {
+        display: inline-block;
+        padding: 9px 14px;
+        color: $color-primary;
+        font-size: 15px;
+        text-decoration: none;
+        border-radius: 4px;
+
+        &:hover {
+            background-color: #DDEBF5;
+        }
+
+        &--active {
+            background-color: $color-primary;
+            color: $color-white;
+        }
+    }
+}
+
+.content {
+    width: 100%;
+
+    &__title {
+        color: $color-primary;
+        text-align: center;
+    }
+
+    &__text {
+        text-align: center;
+    }
+}
+
+.banner {
+    $banner-height: clamp(180px, 20vw, 320px);
+
+    display: grid;
+    grid-template-columns: 65% 35%;
+    overflow: hidden;
+
+    &__main,
+    &__side {
+        min-width: 0;
+    }
+
+    &__main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    &__side {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        grid-column: 2;
+        grid-row: 1;
+        height: $banner-height;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+
+        &--large {
+            height: $banner-height;
+        }
+
+        &--small {
+            height: 100%;
+            min-height: 0;
+        }
+    }
+
+    &__bottom {
+        grid-column: 1 / -1;
+    }
+
+    &__bottom img {
+        @include image-fit(clamp(55px, 8vw, 110px));
+    }
+}
+
+.features {
+    $feature-gap: $card-gap;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $feature-gap;
+    margin: ($feature-gap + 8px) 0 25px;
+}
+
+$elements-with-min-width-zero: banner__main, banner__side, feature, columns__item;
+
+@each $element in $elements-with-min-width-zero {
+    .#{$element} {
+        min-width: 0;
+    }
+}
+
+.feature {
+    text-align: center;
+
+    &__link {
+        display: block;
+        width: 40%;
+        max-width: 150px;
+        min-width: 90px;
+        aspect-ratio: 1;
+        margin: 0 auto 10px;
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    &__title {
+        font-size: 17px;
+        margin: 8px 0;
+    }
+
+    &__text {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $card-gap;
+    align-items: start;
+
+    &__item {
+        min-width: 0;
+    }
+}
+
+.main-card {
+    @extend %card-style;
+
+    display: flex;
+    gap: 10px;
+
+    &__text {
+        flex: 1 1 55%;
+        min-width: 0;
+    }
+
+    &__title {
+        font-size: 20px;
+        text-align: right;
+    }
+
+    &__paragraph {
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: justify;
+    }
+
+    &__image {
+        flex: 0 0 43%;
+        min-width: 0;
+    }
+
+    &__image img {
+        @include image-fit(30vw);
+        max-height: 430px;
+        min-height: 280px;
+    }
+
+    &__button-row {
+        text-align: right;
+        margin-top: 15px;
+    }
+}
+
+.about-card {
+    padding: 10px;
+
+    &__title {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    &__paragraph {
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: justify;
+    }
+
+    &__button-row {
+        text-align: right;
+        margin-top: 15px;
+    }
+}
+
+.mini-card {
+    @extend %card-style;
+
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: $card-gap;
+
+    &__image img {
+        @include image-fit(120px);
+    }
+
+    &__text {
+        min-width: 0;
+    }
+
+    &__title {
+        font-size: 16px;
+        margin: 5px 0 10px;
+    }
+
+    &__description {
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: justify;
+    }
+}
+
+.button {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 4px;
+
+    &:hover {
+        background-color: $color-primary-hover;
+    }
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0 15px;
+    padding: 15px 0;
+    color: #555555;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        &__item--side {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+    }
+
+    .mini-card {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-card__image img {
+        height: 150px;
+    }
+}
+
+$enable-mobile-layout: true;
+
+@if $enable-mobile-layout {
+    @media (max-width: 650px) {
+        .page {
+            width: 96%;
+        }
+
+        .header {
+            flex-direction: column;
+            gap: 12px;
+
+            &__logo-wrap {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .menu {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .banner {
+            grid-template-columns: 1fr;
+
+            &__main,
+            &__side {
+                grid-column: 1;
+            }
+
+            &__main {
+                grid-row: 1;
+            }
+
+            &__side {
+                grid-row: 2;
+            }
+
+            &__bottom {
+                grid-row: 3;
+            }
+        }
+
+        .features {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .columns {
+            grid-template-columns: 1fr;
+
+            &__item--side {
+                grid-column: auto;
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .main-card {
+            flex-direction: column;
+
+            &__image {
+                flex: auto;
+            }
+
+            &__image img {
+                height: 250px;
+                min-height: 0;
+            }
+        }
+
+        .mini-card {
+            grid-template-columns: 35% minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 400px) {
+        .banner__side {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: 1fr;
+            height: 25vw;
+        }
+    }
 }

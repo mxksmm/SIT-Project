@@ -1,11 +1,45 @@
-doctype html
-html(lang="ru")
-  head
-    meta(charset="UTF-8")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title Автомобильный справочник
+extends template
 
-  body
-    main
-      h1 Автомобильный справочник
-      p Проект на Pug и SCSS успешно подключён.
+block content
+  main.content
+    section.banner
+      .banner__main
+        img.banner__image.banner__image--large(
+          src=require("../../img/" + bannerLeft.image)
+          alt=bannerLeft.alt
+        )
+
+      .banner__side
+        each item in bannerRight
+          img.banner__image.banner__image--small(
+            src=require("../../img/" + item.image)
+            alt=item.alt
+          )
+
+      .banner__bottom
+        img.banner__image(
+          src=require("../../img/" + bannerStrip.image)
+          alt=bannerStrip.alt
+        )
+
+    section.features
+      each item in features
+        +createFeature(item, require("../../img/" + item.image))
+
+    section.columns
+      .columns__item.columns__item--main
+        +createMainCard(mainCard, require("../../img/" + mainCard.image))
+
+      .columns__item.columns__item--about
+        .about-card
+          h2.about-card__title= aboutCard.title
+
+          each paragraph in aboutCard.paragraphs
+            p.about-card__paragraph= paragraph
+
+          .about-card__button-row
+            +createButton('Перейти к таблице', 'table.html')
+
+      .columns__item.columns__item--side
+        each item in miniCards
+          +createMiniCard(item, require("../../img/" + item.image))

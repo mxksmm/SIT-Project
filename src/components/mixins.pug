@@ -1,0 +1,56 @@
+mixin createMenu(menu, active)
+  each item in menu
+    if item.title == active
+      a.menu__link.menu__link--active(href=item.href)= item.title
+    else
+      a.menu__link(href=item.href)= item.title
+
+mixin createFeature(item, imagePath)
+  .feature
+    a.feature__link(href=item.href)
+      img.feature__image(src=imagePath, alt=item.title)
+    h2.feature__title= item.title
+    p.feature__text= item.text
+
+mixin createButton(text, href)
+  a.button(href=href)= text
+
+mixin createMainCard(item, imagePath)
+  .main-card
+    .main-card__text
+      h2.main-card__title= item.title
+      each paragraph in item.paragraphs
+        p.main-card__paragraph= paragraph
+      .main-card__button-row
+        +createButton('Подробнее»', 'car.html')
+    .main-card__image
+      img(src=imagePath, alt=item.title)
+
+mixin createMiniCard(item, imagePath)
+  .mini-card
+    .mini-card__image
+      img(src=imagePath, alt=item.title)
+    .mini-card__text
+      h2.mini-card__title= item.title
+      p.mini-card__description= item.text
+      +createButton('Подробнее»', item.href)
+
+mixin createTable(items, columns)
+  each item, index in items
+    -
+      const rowAttributes = {};
+      columns.forEach(column => {
+        rowAttributes[`data-${column.key}`] = item[column.key];
+      });
+
+    tr.cars-table__row(data-index=index)&attributes(rowAttributes)
+      td.cars-table__cell= index + 1
+
+      each column in columns
+        td.cars-table__cell
+          if column.link && item.href
+            a.cars-table__link(href=item.href)= item[column.key]
+          else if column.link
+            span.cars-table__name= item[column.key]
+          else
+            = item[column.key]
